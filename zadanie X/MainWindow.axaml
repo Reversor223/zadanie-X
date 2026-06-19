@@ -2,8 +2,27 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
         x:Class="zadanie_X.MainWindow"
-        Title="zadanie_X">
-    Welcome to Avalonia!
+        Title="Analizator FASTA">
+  <Grid RowDefinitions="Auto,Auto,*,Auto" ColumnDefinitions="*,2*">
+    <StackPanel Orientation="Horizontal" Margin="8" Grid.ColumnSpan="2">
+      <Button x:Name="LoadButton" Content="Wczytaj pliki FASTA" Margin="4" />
+      <Button x:Name="ExportCsvButton" Content="Eksportuj CSV" Margin="4" />
+      <Button x:Name="ExportJsonButton" Content="Eksportuj JSON" Margin="4" />
+    </StackPanel>
+
+    <TextBlock Text="Lista sekwencji:" FontWeight="Bold" Margin="8" Grid.Row="1" />
+
+    <ListBox x:Name="SeqList" Grid.Row="2" Margin="8" Grid.Column="0" />
+
+    <StackPanel Grid.Row="2" Grid.Column="1" Margin="8">
+      <TextBlock Text="Szczegóły wybranej sekwencji" FontWeight="Bold" />
+      <TextBlock x:Name="InfoText" TextWrapping="Wrap" Margin="0,6,0,6" />
+      <TextBlock Text="Sekwencja:" FontWeight="Bold" />
+      <TextBox x:Name="SequenceBox" IsReadOnly="True" AcceptsReturn="True" Height="300" VerticalScrollBarVisibility="Auto" />
+    </StackPanel>
+
+    <TextBlock x:Name="StatusText" Grid.Row="3" Grid.ColumnSpan="2" Margin="8" />
+  </Grid>
 </Window>
