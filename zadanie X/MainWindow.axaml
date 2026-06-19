@@ -20,7 +20,17 @@
       <TextBlock Text="Szczegóły wybranej sekwencji" FontWeight="Bold" />
       <TextBlock x:Name="InfoText" TextWrapping="Wrap" Margin="0,6,0,6" />
       <TextBlock Text="Sekwencja:" FontWeight="Bold" />
-      <TextBox x:Name="SequenceBox" IsReadOnly="True" AcceptsReturn="True" Height="300" VerticalScrollBarVisibility="Auto" />
+      <TextBox x:Name="SequenceBox" IsReadOnly="False" AcceptsReturn="True" Height="200" TextWrapping="Wrap" IsEnabled="True" Focusable="True" />
+      <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+        <Button x:Name="SaveButton" Content="Zapisz zmiany (lokalnie)" Margin="0,0,6,0" />
+        <Button x:Name="ReloadButton" Content="Przywróć oryginał" Margin="0,0,6,0" />
+        <Button x:Name="SaveToFileButton" Content="Zapisz do pliku" />
+      </StackPanel>
+
+      <TextBlock Text="Wykres długości sekwencji" FontWeight="Bold" Margin="0,8,0,4" />
+      <ScrollViewer Width="520" Height="200" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <Canvas x:Name="ChartCanvas" Width="1000" />
+      </ScrollViewer>
     </StackPanel>
 
     <TextBlock x:Name="StatusText" Grid.Row="3" Grid.ColumnSpan="2" Margin="8" />
